@@ -374,10 +374,6 @@ software.</p>
 <p>© Reconocemos que este documento utiliza material de la plantilla de
 arquitectura arc42, <a href="https://www.arc42.org">https://www.arc42.org</a>. Creada por Dr. Peter
 Hruschka y Dr. Gernot Starke.</p>
-<p>Autores:</p>
-<p>-<strong>Jorge Mario Benavides Angulo</strong>
--<strong>William David Lozano Julio</strong>
--<strong>Andres Felipe Rubiano Marrugo</strong></p>
 <h1 id="1-introducci%C3%B3n-y-metas">1. Introducción y Metas</h1>
 <p>Este apartado describe los requisitos relevantes y las fuerzas impulsoras que los arquitectos de software y el equipo de desarrollo deben considerar. Incluye los <strong>objetivos de negocio</strong>, las <strong>funcionalidades esenciales y requisitos funcionales del sistema</strong>, los <strong>objetivos de calidad de la arquitectura</strong> y los <strong>stakeholders con sus expectativas</strong>. Estos serán los objetivos establecidos para este sistema:</p>
 <table>
@@ -1995,6 +1991,15 @@ UI/UX, Autenticación, Registro de Asistencia, Sincronización, Almacenamiento, 
 </table>
 <hr>
 <h2 id="138-resultados-finales-atam">13.8 Resultados Finales ATAM</h2>
+<h3 id="retroalimentaci%C3%B3n-de-los-stakeholders">Retroalimentación de los Stakeholders</h3>
+<p>Después de la presentación de los resultados finales a los stakeholders, de manera general afirman sentirse satisfechos con los objetivos cumplidos del proyecto. Los stakeholders sugirieron cambios puntuales, los cuales se mencionarán a continuación:</p>
+<ul>
+<li>Debido al contexto actual de los stakeholders, ellos consideran que dentro de las funcionalidades que posee el perfil <strong>Facilitador</strong>, debe descartarse la posibilidad de poderse crear sesiones.</li>
+<li>Debido al contexto actual de los stakeholders, se debe considerar la creación de un modulo para permitir que los participantes puedan expresar su interés a la asistencia de una sesión. Siguiendo ese hilo, se requiere de un modulo de notificación emergente con el objetivo de establecer comunicación constante con los participantes a las sesiones.</li>
+<li>Debido al contexto actual de los stakeholders, se debe reconsiderar la lógica del negocio detrás del modelo de la bases de datos principal del proyecto.</li>
+<li>Debido al contexto actual de los stakeholders, se debe hacer pruebas de estrés y de seguridad en todos los casos de uso presentes dentro de la aplicación.</li>
+<li>Debido al contexto actual de los stakeholders, se debe implementar mejoras en todos los modulos dentro de la aplicación con el objetivo de cuidar la integridad de los datos y velocidad de acceso a las mismas.</li>
+</ul>
 <h3 id="1381-conclusiones">13.8.1 Conclusiones</h3>
 <ul>
 <li>La arquitectura cumple con los atributos de calidad críticos.</li>
@@ -2016,6 +2021,10 @@ UI/UX, Autenticación, Registro de Asistencia, Sincronización, Almacenamiento, 
 <li>Mantener registros de decisiones arquitectónicas (ADRs).</li>
 </ol>
 <hr>
+<h2 id="autores">Autores</h2>
+<p>-<strong>Jorge Mario Benavides Angulo</strong>
+-<strong>William David Lozano Julio</strong>
+-<strong>Andres Felipe Rubiano Marrugo</strong></p>
 
 </body>
 </html>

@@ -14,12 +14,6 @@ Revisión de la plantilla: 7.0 ES (basada en asciidoc), Enero 2017
 arquitectura arc42, <https://www.arc42.org>. Creada por Dr. Peter
 Hruschka y Dr. Gernot Starke.
 
-Autores:
-
--**Jorge Mario Benavides Angulo**
--**William David Lozano Julio**
--**Andres Felipe Rubiano Marrugo**
-
 # 1. Introducción y Metas
 
 Este apartado describe los requisitos relevantes y las fuerzas impulsoras que los arquitectos de software y el equipo de desarrollo deben considerar. Incluye los **objetivos de negocio**, las **funcionalidades esenciales y requisitos funcionales del sistema**, los **objetivos de calidad de la arquitectura** y los **stakeholders con sus expectativas**. Estos serán los objetivos establecidos para este sistema:
@@ -1279,6 +1273,16 @@ El propósito de este análisis ATAM (Architecture Tradeoff Analysis Method) es 
 
 ## 13.8 Resultados Finales ATAM
 
+### Retroalimentación de los Stakeholders
+
+Después de la presentación de los resultados finales a los stakeholders, de manera general afirman sentirse satisfechos con los objetivos cumplidos del proyecto. Los stakeholders sugirieron cambios puntuales, los cuales se mencionarán a continuación:
+
+- Debido al contexto actual de los stakeholders, ellos consideran que dentro de las funcionalidades que posee el perfil **Facilitador**, debe descartarse la posibilidad de poderse crear sesiones.
+- Debido al contexto actual de los stakeholders, se debe considerar la creación de un modulo para permitir que los participantes puedan expresar su interés a la asistencia de una sesión. Siguiendo ese hilo, se requiere de un modulo de notificación emergente con el objetivo de establecer comunicación constante con los participantes a las sesiones.
+- Debido al contexto actual de los stakeholders, se debe reconsiderar la lógica del negocio detrás del modelo de la bases de datos principal del proyecto.
+- Debido al contexto actual de los stakeholders, se debe hacer pruebas de estrés y de seguridad en todos los casos de uso presentes dentro de la aplicación.
+- Debido al contexto actual de los stakeholders, se debe implementar mejoras en todos los modulos dentro de la aplicación con el objetivo de cuidar la integridad de los datos y velocidad de acceso a las mismas.
+
 ### 13.8.1 Conclusiones
 
 - La arquitectura cumple con los atributos de calidad críticos.  
@@ -1301,3 +1305,9 @@ El propósito de este análisis ATAM (Architecture Tradeoff Analysis Method) es 
 8. Mantener registros de decisiones arquitectónicas (ADRs).  
 
 ---
+
+## Autores
+
+-**Jorge Mario Benavides Angulo**
+-**William David Lozano Julio**
+-**Andres Felipe Rubiano Marrugo**

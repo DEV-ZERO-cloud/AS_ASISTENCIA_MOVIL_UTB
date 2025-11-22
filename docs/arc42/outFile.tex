@@ -1,0 +1,2401 @@
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Logo arc42}]{./images/arc42-logo.png}}
+\caption{Logo arc42}
+\end{figure}
+
+\textbf{Acerca de arc42}
+
+arc42, La plantilla de documentación para arquitectura de sistemas y de
+software.
+
+Por Dr.~Gernot Starke, Dr.~Peter Hruschka y otros contribuyentes.
+
+Revisión de la plantilla: 7.0 ES (basada en asciidoc), Enero 2017
+
+© Reconocemos que este documento utiliza material de la plantilla de
+arquitectura arc42, \url{https://www.arc42.org}. Creada por Dr.~Peter
+Hruschka y Dr.~Gernot Starke.
+
+\section{1. Introducción y Metas}\label{introducciuxf3n-y-metas}
+
+Este apartado describe los requisitos relevantes y las fuerzas
+impulsoras que los arquitectos de software y el equipo de desarrollo
+deben considerar. Incluye los \textbf{objetivos de negocio}, las
+\textbf{funcionalidades esenciales y requisitos funcionales del
+sistema}, los \textbf{objetivos de calidad de la arquitectura} y los
+\textbf{stakeholders con sus expectativas}. Estos serán los objetivos
+establecidos para este sistema:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.0806}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.9194}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Priority
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Descripción
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Validar la funcionalidad básica de registro de asistencias desde una
+aplicación móvil con simplicidad y seguridad. \\
+2 & Resolver los problemas de procesos manuales que generan errores,
+retrasos y falta de información centralizada. \\
+3 & Prevenir la suplantación o marcas falsas mediante validación de
+escaneo QR. \\
+4 & Permitir autenticación básica de usuarios, gestión mínima de
+usuarios y horarios. \\
+5 & Habilitar consultas de asistencia y generación de reportes simples
+en el backend. \\
+6 & Incluir notificaciones básicas de recordatorio y alertas por
+ausencias o retrasos. \\
+7 & Servir como base para recopilar retroalimentación de usuarios antes
+de escalar hacia una solución más robusta. \\
+\end{longtable}
+}
+
+\subsection{1.2 Vista de Requerimientos}\label{vista-de-requerimientos}
+
+\subsubsection{1.2.1 Actores principales}\label{actores-principales}
+
+-\textbf{Estudiantes / Empleados} → Registran su asistencia.
+-\textbf{Docentes / Jefes / Supervisores} → Validan, consultan reportes
+y gestionan asistencia.\\
+-\textbf{Administradores} → Configuran horarios, grupos, usuarios y
+reglas.\\
+-\textbf{Sistema (API / Backend)} → Valida, procesa y guarda los datos.
+
+\subsubsection{1.2.2 Requerimientos
+Funcionales}\label{requerimientos-funcionales}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.0536}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2589}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6875}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Id
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Requirement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Explanation
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+RF1 & Registro de asistencia & Permitir a los usuarios marcar entrada y
+salida desde la aplicación móvil. Validación por escaneo QR en el
+aula/empresa. \\
+RF2 & Autenticación y autorización & Acceso seguro mediante
+usuario/contraseña o SSO (Microsoft). Manejo de roles:
+estudiante/empleado, docente/supervisor, administrador. \\
+RF3 & Reportes y consultas & Generar historial de asistencia individual
+y reportes por curso, grupo, departamento o periodo. Posibilidad de
+exportación a Excel/PDF. \\
+RF4 & Notificaciones & Enviar alertas push para recordar marcar
+asistencia y notificaciones de inasistencias o retrasos. \\
+RF5 & Integraciones & Proveer API REST para conexión con sistemas
+académicos y panel web de administración centralizada. \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{1.2.3 Requerimientos No
+Funcionales}\label{requerimientos-no-funcionales}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.0594}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1782}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.7624}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Id
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Requirement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Explanation
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+RNF1 & Disponibilidad & El sistema debe estar disponible 24/7. Backend
+con redundancia en servidores críticos. \\
+RNF2 & Escalabilidad & Soporte para miles de usuarios concurrentes
+(ejemplo: universidades grandes). \\
+RNF3 & Seguridad & Comunicación cifrada (HTTPS + TLS). Tokens JWT /
+OAuth2. Cumplimiento de GDPR/Habeas Data. \\
+RNF4 & Rendimiento & Tiempo de respuesta \textless{} 2 segundos en
+operaciones comunes. Manejo eficiente de reportes masivos. \\
+RNF5 & Portabilidad & App disponible en Android e iOS. Versión web
+compatible con navegadores modernos. \\
+RNF6 & Usabilidad & Interfaz intuitiva, multilenguaje y accesible según
+normas WCAG. \\
+RNF7 & Mantenibilidad & Código modular (Clean Architecture,
+microservicios). Documentación clara para integraciones. \\
+\end{longtable}
+}
+
+\subsubsection{1.2.4 Componentes de Arquitectura (Alto
+Nivel)}\label{componentes-de-arquitectura-alto-nivel}
+
+\begin{itemize}
+\item
+  \textbf{App móvil (Flutter)} → UI, autenticación, escaneo QR,
+  notificaciones.
+\item
+  \textbf{API Gateway / Backend (ORACLE Apex)}\\
+  → Autenticación, lógica de negocio, validación de asistencia, conexión
+  con DB.
+\item
+  \textbf{Base de datos (Oracle Database)}\\
+  → Usuarios, horarios, registros de asistencia.
+\item
+  \textbf{Módulo de analítica y reportes}\\
+  → Generación de reportes, estadísticas
+\end{itemize}
+
+\subsection{1.3 Metas de Calidad}\label{metas-de-calidad}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0511}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1241}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.7445}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0803}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+ID
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meta de Calidad
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Descripción
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Prioridad
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1.3.1 & Disponibilidad & Garantizar \textbf{99.5\% de disponibilidad}
+del sistema (24/7). & Alta \\
+1.3.2 & Escalabilidad & Soportar al menos \textbf{5.000 usuarios
+concurrentes} en la fase inicial. & Alta \\
+1.3.3 & Seguridad & Comunicación cifrada con \textbf{HTTPS + TLS 1.3}.
+Autenticación con \textbf{JWT / OAuth2}. Cumplimiento de \textbf{GDPR /
+Habeas Data}. & Alta \\
+1.3.4 & Rendimiento & Tiempo de respuesta promedio \textbf{\textless{} 2
+segundos} en registros y consultas. Reportes masivos en
+\textbf{\textless{} 30 segundos}. & Alta \\
+1.3.5 & Portabilidad & Aplicación disponible en \textbf{Android} y
+\textbf{iOS}. & Media \\
+1.3.6 & Usabilidad & Interfaz intuitiva, curva de aprendizaje
+\textbf{\textless{} 10 min}. Soporte \textbf{multilenguaje (ES/EN)}.
+Cumplimiento de \textbf{WCAG 2.1}. & Alta \\
+1.3.7 & Mantenibilidad & Arquitectura modular (\textbf{Clean
+Architecture / Microservicios}). Documentación técnica actualizada. &
+Media \\
+1.3.8 & Confiabilidad & Garantizar que el \textbf{99\% de registros de
+asistencia} se procesen sin pérdida de datos. Respaldo automático de la
+base de datos cada \textbf{24h}. & Alta \\
+\end{longtable}
+}
+
+\subsection{1.4 Partes interesadas
+(Stakeholders)}\label{partes-interesadas-stakeholders}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1594}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4928}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1449}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2029}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Rol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nombre completo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contacto
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Expectativas
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Profesor Titular & Jairo Enrique Serrano Castañeda &
+\href{mailto:jserrano@utb.edu.co}{\nolinkurl{jserrano@utb.edu.co}} & Que
+la arquitectura de la API se integre eficientemente con la aplicación
+móvil, asegurando escalabilidad, seguridad y un rendimiento óptimo en
+dispositivos nativos. \\
+Ingeniero de Desarrollo TIC & Elian Andres Vega Hernandez &
+\href{mailto:vegae@utb.edu.co}{\nolinkurl{vegae@utb.edu.co}} & Que la
+aplicación móvil facilite el acceso a los registros de asistencia de
+manera confiable y en tiempo real \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{2. Restricciones de la
+Arquitectura}\label{restricciones-de-la-arquitectura}
+
+\subsection{2.1 Restricciones
+Tecnológicas}\label{restricciones-tecnoluxf3gicas}
+
+\begin{itemize}
+\tightlist
+\item
+  La app debe desarrollarse en \textbf{Flutter} para asegurar
+  compatibilidad en Android e iOS.\\
+\item
+  El backend debe implementarse en \textbf{ORACLE Apex}, priorizando
+  escalabilidad y modularidad.\\
+\item
+  La base de datos debe ser \textbf{Oracle}, con \textbf{Redis} como
+  caché para optimizar el rendimiento.\\
+\item
+  Toda comunicación debe realizarse mediante \textbf{HTTPS/TLS}.
+\end{itemize}
+
+\subsection{2.2 Restricciones
+Operativas}\label{restricciones-operativas}
+
+\begin{itemize}
+\tightlist
+\item
+  El sistema debe estar disponible \textbf{24/7}, con un máximo de
+  \textbf{3 horas de inactividad mensual}.\\
+\item
+  Los registros de asistencia deben conservarse por un período mínimo de
+  \textbf{2 años}.\\
+\item
+  Solo se permiten integraciones con \textbf{APIs públicas y seguras}.\\
+\item
+  La aplicación debe funcionar en redes \textbf{Wi-Fi}.
+\end{itemize}
+
+\subsection{2.3 Restricciones
+Organizacionales}\label{restricciones-organizacionales}
+
+\begin{itemize}
+\tightlist
+\item
+  Cumplimiento estricto de normativas de protección de datos
+  (\textbf{GDPR / Habeas Data}).\\
+\item
+  Acceso a funcionalidades restringido por \textbf{roles definidos}
+  (estudiante/empleado, docente/supervisor, administrador).\\
+\item
+  Los reportes solo pueden ser consultados por \textbf{docentes,
+  supervisores o administradores}.\\
+\item
+  La arquitectura de software debe seguir principios de \textbf{Clean
+  Architecture} y \textbf{microservicios}.
+\end{itemize}
+
+\subsection{2.4 Restricciones de
+Integración}\label{restricciones-de-integraciuxf3n}
+
+\begin{itemize}
+\tightlist
+\item
+  El backend debe exponer un \textbf{API REST documentado con
+  Swagger/OpenAPI}.\\
+\item
+  El consumo de la API debe limitarse a \textbf{1000 requests por minuto
+  por usuario autenticado}.\\
+\item
+  Toda integración externa debe pasar por \textbf{módulos autorizados y
+  controlados}.
+\end{itemize}
+
+\subsection{2.5 Restricciones de
+Seguridad}\label{restricciones-de-seguridad}
+
+\begin{itemize}
+\tightlist
+\item
+  La autenticación debe implementarse con \textbf{JWT u OAuth2}.\\
+\item
+  Los datos sensibles (contraseñas, tokens) deben almacenarse de forma
+  \textbf{cifrada o hasheada (bcrypt, AES)}.\\
+\item
+  Todos los accesos deben estar controlados por \textbf{roles y permisos
+  definidos}.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{3. Alcance y Contexto del
+Sistema}\label{alcance-y-contexto-del-sistema}
+
+\subsection{3.1 Alcance del Sistema}\label{alcance-del-sistema}
+
+El sistema de \textbf{Control de Asistencia} tiene como objetivo
+principal \textbf{digitalizar y automatizar el control de asistencia} en
+instituciones educativas y organizaciones empresariales, reduciendo
+procesos manuales y mejorando la precisión en los registros.
+
+\subsubsection{3.1.1 Funcionalidades dentro del
+alcance}\label{funcionalidades-dentro-del-alcance}
+
+\begin{itemize}
+\tightlist
+\item
+  Registro de asistencia mediante \textbf{app móvil} (entrada y
+  salida).\\
+\item
+  Validación de asistencia mediante \textbf{QR}.\\
+\item
+  \textbf{Autenticación segura} con usuario/contraseña o SSO
+  (Google/Microsoft).\\
+\item
+  Gestión de \textbf{horarios, grupos, cursos, jornadas}.\\
+\item
+  Consulta y generación de \textbf{reportes individuales y grupales} en
+  distintos formatos (Excel/PDF).\\
+\item
+  \textbf{Notificaciones push} para recordatorios, retrasos e
+  inasistencias.\\
+\item
+  \textbf{Panel web administrativo} para gestión centralizada.
+\end{itemize}
+
+\subsubsection{3.1.2 Funcionalidades fuera del alcance (MVP
+inicial)}\label{funcionalidades-fuera-del-alcance-mvp-inicial}
+
+\begin{itemize}
+\tightlist
+\item
+  Reconocimiento facial o biometría avanzada
+\item
+  Inteligencia artificial para predicción de ausentismo.\\
+\item
+  Funcionalidades offline completas (solo cache limitado).
+\end{itemize}
+
+\subsection{3.2 Contexto del Sistema}\label{contexto-del-sistema}
+
+\subsubsection{3.2.1 Actores principales}\label{actores-principales-1}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Estudiantes / Empleados} → Registran su asistencia desde la
+  app móvil.\\
+\item
+  \textbf{Docentes / Supervisores / Jefes} → Validan, consultan y
+  gestionan asistencia.\\
+\item
+  \textbf{Administradores} → Configuran horarios, grupos y usuarios.\\
+\item
+  \textbf{Sistema (Backend + API)} → Procesa, valida y almacena la
+  información de asistencia.
+\end{itemize}
+
+\subsubsection{3.2.2 Interacciones con el
+entorno}\label{interacciones-con-el-entorno}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{App móvil} (Android/iOS) → Punto de interacción principal para
+  usuarios finales.\\
+\item
+  \textbf{Panel Web} → Para administradores y supervisores que gestionan
+  y consultan datos.\\
+\item
+  \textbf{Base de datos centralizada} (Oracle) → Almacena usuarios,
+  horarios y registros.
+\end{itemize}
+
+\subsection{3.3 Contexto de Negocio}\label{contexto-de-negocio}
+
+El sistema de \textbf{Toma de Asistencia} busca digitalizar y
+automatizar el proceso de registro y control de asistencia en
+instituciones educativas y organizaciones.\\
+El modelo de negocio contempla tres tipos de actores principales:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Estudiantes / Empleados}: registran su asistencia mediante la
+  aplicación móvil, usando mecanismos como GPS, QR, NFC o Wi-Fi
+  institucional.\\
+\item
+  \textbf{Docentes / Supervisores}: consultan y validan la asistencia en
+  tiempo real desde la app móvil o un panel web.\\
+\item
+  \textbf{Administradores}: gestionan usuarios, horarios, grupos y
+  reglas de asistencia a través de un panel web.
+\end{itemize}
+
+Además, el sistema debe integrarse con \textbf{sistemas académicos y de
+recursos humanos}, permitiendo exportar registros y sincronizar
+información con otras plataformas.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{flowchart TD}
+\NormalTok{    A[👤 Estudiantes / Empleados] {-}{-}\textgreater{}|Registrar asistencia| B[📱 App Móvil]}
+\NormalTok{    D[👨‍🏫 Docentes / Supervisores] {-}{-}\textgreater{}|Validar / Consultar| B}
+\NormalTok{    E[⚙️ Administradores] {-}{-}\textgreater{}|Configurar horarios / usuarios| B}
+
+\NormalTok{    B {-}{-}\textgreater{}|Procesa y valida| C[🖥️ Backend / API]}
+\NormalTok{    C {-}{-}\textgreater{}|📊 Reportes / Datos| F[📂 Sistemas Académicos / RRHH]}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{3.4 Contexto Técnico}\label{contexto-tuxe9cnico}
+
+El sistema se compone de los siguientes elementos:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{App Móvil (Android/iOS)}: punto de interacción principal para
+  estudiantes y empleados, que permite el registro de asistencia y la
+  consulta de historial.\\
+\item
+  \textbf{Panel Web}: herramienta administrativa para la gestión de
+  usuarios, horarios y generación de reportes.\\
+\item
+  \textbf{Backend / API Gateway}: núcleo de la lógica de negocio,
+  encargado de procesar registros, validar condiciones y exponer APIs
+  REST seguras.\\
+\item
+  \textbf{Base de Datos SQL (Oracle)}: almacenamiento principal de
+  usuarios, horarios y registros de asistencia.\\
+\item
+  \textbf{Redis}: soporte para cache y consultas rápidas.
+\end{itemize}
+
+\subsubsection{3.4.1 Mapeo de Entrada/Salida a
+Canales}\label{mapeo-de-entradasalida-a-canales}
+
+\paragraph{Entradas}\label{entradas}
+
+\begin{itemize}
+\tightlist
+\item
+  Desde \textbf{App Móvil}: registro de asistencia (QR), login seguro.\\
+\item
+  Desde \textbf{Panel Web}: gestión de usuarios, horarios, grupos y
+  reportes.
+\end{itemize}
+
+\paragraph{Procesamiento}\label{procesamiento}
+
+\begin{itemize}
+\tightlist
+\item
+  Validación de identidad y autenticación.\\
+\item
+  Aplicación de reglas de negocio (asistencia válida, tardanza,
+  ausencia).\\
+\item
+  Almacenamiento en base de datos.\\
+\item
+  Uso de cache con Redis para optimizar consultas.
+\end{itemize}
+
+\paragraph{Salidas}\label{salidas}
+
+\begin{itemize}
+\tightlist
+\item
+  Hacia \textbf{App Móvil}: confirmación de asistencia registrada,
+  historial individual y notificaciones push.\\
+\item
+  Hacia \textbf{Panel Web}: reportes en PDF/Excel, estadísticas y
+  gestión de datos.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{flowchart TD}
+\NormalTok{  M[📱 App Móvil] {-}{-}\textgreater{}|API REST| N[🌐 Backend / API Gateway]}
+\NormalTok{  W[💻 Panel Web Admin] {-}{-}\textgreater{}|Gestión de usuarios/horarios| N}
+\NormalTok{  N {-}{-}\textgreater{}|📂 CRUD Asistencia| O[(🗄️ Base de Datos)]}
+\NormalTok{  N {-}{-}\textgreater{}|🔔 Notificaciones| P[(Firebase/Push Service)]}
+\end{Highlighting}
+\end{Shaded}
+
+\section{4. Estrategia de solución}\label{estrategia-de-soluciuxf3n}
+
+\subsection{4.1 Objetivos}\label{objetivos}
+
+Definir cómo se estructurará la arquitectura del sistema de Toma de
+Asistencias desde App Móvil para garantizar:
+
+\begin{itemize}
+\tightlist
+\item
+  Disponibilidad
+\item
+  Seguridad
+\item
+  Escalabilidad
+\item
+  Rendimiento
+\end{itemize}
+
+\subsection{4.2 Lineamientos
+Estratégicos}\label{lineamientos-estratuxe9gicos}
+
+\subsubsection{4.2.1. Arquitectura Basada en
+Servicios}\label{arquitectura-basada-en-servicios}
+
+\begin{itemize}
+\tightlist
+\item
+  Modularización del sistema:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Captura de Asistencia (App móvil)
+  \item
+    Gestión de Usuarios y Roles
+  \item
+    Gestión de Horarios y Sesiones
+  \item
+    API Backend de Validación y Procesamiento
+  \item
+    Reportes y Analítica
+  \end{itemize}
+\item
+  Beneficios: escalabilidad, mantenibilidad y separación de
+  responsabilidades.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{4.2.2 Interfaz de Usuario (App
+Móvil)}\label{interfaz-de-usuario-app-muxf3vil}
+
+\begin{itemize}
+\tightlist
+\item
+  Aplicación híbrida (Flutter).
+\item
+  Funcionalidad offline con sincronización en línea.
+\item
+  Autenticación segura mediante JWT u OAuth 2.0.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{4.2.3 Comunicación y
+Backend}\label{comunicaciuxf3n-y-backend}
+
+\begin{itemize}
+\tightlist
+\item
+  API RESTful para validación y procesamiento de datos.
+\item
+  Backend ligero (Oracle Apex).
+\item
+  Control de accesos basado en roles (RBAC).
+\item
+  Validaciones de integridad en tiempo real.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{4.2.4 Gestión de Datos}\label{gestiuxf3n-de-datos}
+
+\begin{itemize}
+\tightlist
+\item
+  Base de datos relacional (Oracle).
+\item
+  Cacheo con Redis para mejorar rendimiento.
+\item
+  Almacenamiento histórico de asistencia con trazabilidad.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{4.2.5 Seguridad}\label{seguridad}
+
+\begin{itemize}
+\tightlist
+\item
+  Encriptación en tránsito (HTTPS + TLS).
+\item
+  Autenticación con tokens JWT.
+\item
+  Cumplimiento con normativas de protección de datos.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{4.2.6 Integración con Sistemas
+Externos}\label{integraciuxf3n-con-sistemas-externos}
+
+\begin{itemize}
+\tightlist
+\item
+  Reportes automáticos en PDF / Excel.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{4.2.7 Infraestructura}\label{infraestructura}
+
+\begin{itemize}
+\tightlist
+\item
+  Despliegue con contenedores Docker.
+\item
+  Despliegue en la nube (AWS, Azure, GCP) o en servidores locales.
+\item
+  Balanceadores de carga para asegurar disponibilidad.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{4.2.8 Monitoreo y
+Observabilidad}\label{monitoreo-y-observabilidad}
+
+\begin{itemize}
+\tightlist
+\item
+  Métricas con Prometheus + Grafana.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4.3 Decisiones
+Arquitectónicas}\label{decisiones-arquitectuxf3nicas}
+
+\begin{itemize}
+\tightlist
+\item
+  Arquitectura modular con servicios desacoplados.
+\item
+  Uso de tecnologías ligeras y escalables (Oracle Apex, Flutter).
+\item
+  Base de datos relacional con soporte a integridad y relaciones
+  complejas.
+\item
+  Seguridad como prioridad en autenticación, cifrado y auditoría.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4.4 Trade-offs}\label{trade-offs}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Microservicios vs Monolito:} Se inicia con servicios modulares
+  (menor complejidad) con visión futura hacia microservicios completos.
+\item
+  \textbf{Infraestructura en la nube vs on-premise:} Dependerá del
+  presupuesto y políticas de la institución.
+\item
+  \textbf{Funcionalidad offline:} Aumenta complejidad técnica pero
+  garantiza continuidad del servicio.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4.5 Riesgos Potenciales}\label{riesgos-potenciales}
+
+\begin{itemize}
+\tightlist
+\item
+  Gestión de seguridad y privacidad de datos sensibles.
+\item
+  Complejidad en el mantenimiento de sincronización offline/online.
+\item
+  Escalabilidad limitada si no se implementa orquestación adecuada en
+  fases iniciales.
+\end{itemize}
+
+\section{5. Vista de Bloques}\label{vista-de-bloques}
+
+\subsection{5.1 Visión general}\label{visiuxf3n-general}
+
+El sistema se compone de seis bloques principales:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Aplicación móvil (UI/UX)}
+\item
+  \textbf{Módulo de autenticación y gestión de sesión}\\
+\item
+  \textbf{Módulo de registro de asistencia}\\
+\item
+  \textbf{Módulo de sincronización y comunicación con backend}\\
+\item
+  \textbf{Módulo de almacenamiento local}\\
+\item
+  \textbf{Servicios de utilidades (validaciones, logging)}
+\end{enumerate}
+
+Estos bloques se comunican de forma jerárquica: la interfaz de usuario
+orquesta interacciones que fluyen hacia autenticación, registro y
+sincronización, mientras almacenamiento y utilitarios son usados
+transversalmente.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{flowchart TB}
+\NormalTok{    UI["Aplicación móvil (UI/UX)"]}
+\NormalTok{    Auth["Autenticación"]}
+\NormalTok{    Asistencia["Registro de asistencia"]}
+\NormalTok{    Sync["Sincronización"]}
+\NormalTok{    DB["Almacenamiento (Oracle APEX)"]}
+\NormalTok{    Utils["Utilitarios"]}
+
+\NormalTok{    \%\% Relaciones principales}
+\NormalTok{    UI {-}{-}\textgreater{} Auth}
+\NormalTok{    UI {-}{-}\textgreater{} Asistencia}
+
+\NormalTok{    Auth {-}{-}\textgreater{} DB}
+\NormalTok{    Asistencia {-}{-}\textgreater{} Auth}
+\NormalTok{    Asistencia {-}{-}\textgreater{} DB}
+\NormalTok{    Asistencia {-}{-}\textgreater{} Sync}
+
+\NormalTok{    Sync {-}{-}\textgreater{} DB}
+
+\NormalTok{    Utils {-}{-}\textgreater{} UI}
+\NormalTok{    Utils {-}{-}\textgreater{} Auth}
+\NormalTok{    Utils {-}{-}\textgreater{} Asistencia}
+\NormalTok{    Utils {-}{-}\textgreater{} Sync}
+\NormalTok{    Utils {-}{-}\textgreater{} DB}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5.2 Jerarquía de bloques}\label{jerarquuxeda-de-bloques}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nivel 1 (Subsistemas):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    UI\\
+  \item
+    Autenticación\\
+  \item
+    Asistencia\\
+  \item
+    Sincronización\\
+  \item
+    Almacenamiento\\
+  \item
+    Utilitarios
+  \end{itemize}
+\item
+  \textbf{Nivel 2 (Componentes internos):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Autenticación → login manager, token handler.\\
+  \item
+    Asistencia → validador de horarios, gestor local de eventos,
+    sincronizador de asistencias.\\
+  \item
+    Sincronización → cliente HTTP, manejador de colas, adaptador de
+    datos.\\
+  \item
+    Almacenamiento → base de datos SQLite local, repositorios DAO.
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5.3 Tabla de bloques
+principales}\label{tabla-de-bloques-principales}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1312}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3688}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2688}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2312}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Bloque
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Responsabilidades
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interfaces
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dependencias
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{UI móvil} & Interacción con el usuario, captura de datos &
+Pantallas y formularios & Autenticación, Asistencia \\
+\textbf{Autenticación} & Validar credenciales, emitir tokens, controlar
+sesión & \texttt{login()}, \texttt{logout()}, \texttt{refresh()} & UI,
+Almacenamiento local \\
+\textbf{Registro de asistencia} & Captura de entradas/salidas,
+validación de ubicación & \texttt{registrarAsistencia()},
+\texttt{historial()} & Autenticación, Geolocalización, Almacenamiento \\
+\textbf{Sincronización} & Comunicación con backend, reintentos,
+resolución de conflictos & \texttt{sync()}, \texttt{push()},
+\texttt{pull()} & Registro de asistencia, Red \\
+\textbf{Almacenamiento local} & Persistencia offline (SQLite) &
+\texttt{save()}, \texttt{read()}, \texttt{delete()} & Todos los
+módulos \\
+\textbf{Utilitarios} & Geolocalización, validación de datos, logging &
+\texttt{getLocation()}, \texttt{logEvent()} & Todos los módulos \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5.4 Diagramas}\label{diagramas}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{flowchart TB}
+\NormalTok{    subgraph UI["Aplicación móvil (UI/UX)"]}
+\NormalTok{        UI1[Pantallas de usuario]}
+\NormalTok{    end}
+
+\NormalTok{    subgraph Auth["Autenticación"]}
+\NormalTok{        A1[Login Manager]}
+\NormalTok{        A2[Token Handler]}
+\NormalTok{    end}
+
+\NormalTok{    subgraph Asistencia["Registro de asistencia"]}
+\NormalTok{        R1[Asistencia Validator]}
+\NormalTok{        R2[Asistencia Local Store]}
+\NormalTok{        R3[Asistencia Sync Manager]}
+\NormalTok{    end}
+
+\NormalTok{    subgraph Sync["Sincronización"]}
+\NormalTok{        S1[Cliente HTTP]}
+\NormalTok{        S2[Manejador de colas]}
+\NormalTok{        S3[Adaptador de datos]}
+\NormalTok{    end}
+
+\NormalTok{    subgraph DB["Almacenamiento (Oracle APEX)"]}
+\NormalTok{        D1[DAO]}
+\NormalTok{        D2[Repositorios]}
+\NormalTok{    end}
+
+\NormalTok{    subgraph Utils["Utilitarios"]}
+\NormalTok{        U2[Validaciones]}
+\NormalTok{        U3[Logging]}
+\NormalTok{    end}
+
+\NormalTok{    \%\% Relaciones}
+\NormalTok{    UI1 {-}{-}\textgreater{} A1}
+\NormalTok{    UI1 {-}{-}\textgreater{} R1}
+
+\NormalTok{    A1 {-}{-}\textgreater{} A2}
+\NormalTok{    A1 {-}{-}\textgreater{} D1}
+
+\NormalTok{    R1 {-}{-}\textgreater{} R2}
+\NormalTok{    R1 {-}{-}\textgreater{} R3}
+\NormalTok{    R3 {-}{-}\textgreater{} S1}
+
+\NormalTok{    S1 {-}{-}\textgreater{} S2}
+\NormalTok{    S1 {-}{-}\textgreater{} S3}
+
+\NormalTok{    R2 {-}{-}\textgreater{} D1}
+
+\NormalTok{    U2 {-}{-}\textgreater{} R1}
+\NormalTok{    U3 {-}{-}\textgreater{} UI1}
+\NormalTok{    U3 {-}{-}\textgreater{} A1}
+\NormalTok{    U3 {-}{-}\textgreater{} R1}
+\NormalTok{    U3 {-}{-}\textgreater{} S1}
+\NormalTok{    U3 {-}{-}\textgreater{} D1}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5.5 Consideraciones de
+modularidad}\label{consideraciones-de-modularidad}
+
+\begin{itemize}
+\tightlist
+\item
+  Los bloques están diseñados para minimizar dependencias circulares.\\
+\item
+  El almacenamiento local y utilitarios son reutilizables por múltiples
+  módulos.\\
+\item
+  La separación entre registro de asistencia y sincronización permite un
+  uso offline robusto.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5.6 Relación con otras
+vistas}\label{relaciuxf3n-con-otras-vistas}
+
+\begin{itemize}
+\tightlist
+\item
+  En la \textbf{vista runtime}, los bloques se coordinan para casos de
+  uso como \emph{``registro de asistencia con validación en línea''}.\\
+\item
+  En la \textbf{vista de despliegue}, la app móvil (bloques UI, lógica y
+  almacenamiento) corre en el dispositivo, mientras la sincronización se
+  conecta al backend desplegado en la nube.
+\end{itemize}
+
+\section{6. Vista de Ejecución}\label{vista-de-ejecuciuxf3n}
+
+La vista runtime describe cómo los distintos componentes del sistema
+colaboran en escenarios de ejecución concretos. A continuación se
+presentan los principales casos de uso.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6.1 Escenario: Inicio de
+sesión}\label{escenario-inicio-de-sesiuxf3n}
+
+\textbf{Objetivo:} Validar credenciales y establecer sesión segura.
+
+\textbf{Secuencia:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  El usuario ingresa credenciales en la \textbf{Aplicación móvil
+  (UI/UX)}.
+\item
+  El módulo de \textbf{Autenticación} envía las credenciales al
+  \textbf{Almacenamiento (Oracle APEX)}.
+\item
+  Oracle APEX valida el usuario y devuelve un token.
+\item
+  El \textbf{Token Handler} guarda el token para futuras peticiones.
+\item
+  Se notifica a la UI que el inicio de sesión fue exitoso.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6.2 Escenario: Registro de asistencia sin
+conexión}\label{escenario-registro-de-asistencia-sin-conexiuxf3n}
+
+\textbf{Objetivo:} Permitir al usuario registrar asistencia aun sin
+conexión a internet.
+
+\textbf{Secuencia:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  El usuario marca asistencia desde la \textbf{Aplicación móvil
+  (UI/UX)}.
+\item
+  El \textbf{Validador de asistencia} revisa la información.
+\item
+  Si no hay conexión, los datos se guardan en el \textbf{Almacenamiento
+  local temporal} dentro del dispositivo.
+\item
+  El \textbf{Sync Manager} marca la asistencia como pendiente.
+\item
+  Se notifica a la UI que la asistencia fue registrada localmente.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6.3 Escenario: Sincronización de
+asistencias}\label{escenario-sincronizaciuxf3n-de-asistencias}
+
+\textbf{Objetivo:} Subir registros locales pendientes a Oracle APEX.
+
+\textbf{Secuencia:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  El \textbf{Sync Manager} detecta conexión disponible.
+\item
+  El \textbf{Cliente HTTP} empaqueta los registros pendientes.
+\item
+  El \textbf{Manejador de colas} organiza los envíos.
+\item
+  Oracle APEX recibe los registros y responde confirmando
+  almacenamiento.
+\item
+  El \textbf{Sync Manager} actualiza el estado local y notifica a la UI.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6.4 Escenario: Consulta de historial de
+asistencias}\label{escenario-consulta-de-historial-de-asistencias}
+
+\textbf{Objetivo:} Mostrar al usuario las asistencias registradas.
+
+\textbf{Secuencia:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  El usuario solicita el historial en la \textbf{Aplicación móvil
+  (UI/UX)}.
+\item
+  La UI llama al módulo de \textbf{Registro de asistencia}.
+\item
+  El módulo consulta primero en la caché local.
+\item
+  Si no existe la información completa, el \textbf{Cliente HTTP}
+  consulta en \textbf{Oracle APEX}.
+\item
+  El \textbf{Adaptador de datos} transforma la respuesta en un formato
+  amigable.
+\item
+  La UI despliega la información al usuario.
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{sequenceDiagram}
+\NormalTok{    actor U as Usuario}
+\NormalTok{    participant UI as Aplicación móvil}
+\NormalTok{    participant Auth as Autenticación}
+\NormalTok{    participant Sync as Sincronización}
+\NormalTok{    participant DB as Oracle APEX}
+
+\NormalTok{    \%\% Escenario: Inicio de sesión}
+\NormalTok{    U {-}\textgreater{}\textgreater{} UI: Ingresa credenciales}
+\NormalTok{    UI {-}\textgreater{}\textgreater{} Auth: Enviar credenciales}
+\NormalTok{    Auth {-}\textgreater{}\textgreater{} DB: Validar usuario}
+\NormalTok{    DB {-}{-}\textgreater{}\textgreater{} Auth: Token válido}
+\NormalTok{    Auth {-}{-}\textgreater{}\textgreater{} UI: Sesión iniciada}
+
+\NormalTok{    \%\% Escenario: Registro offline}
+\NormalTok{    U {-}\textgreater{}\textgreater{} UI: Marca asistencia}
+\NormalTok{    UI {-}\textgreater{}\textgreater{} Sync: Guardar localmente}
+\NormalTok{    Note right of Sync: Marca como pendiente}
+
+\NormalTok{    \%\% Escenario: Sincronización}
+\NormalTok{    Sync {-}\textgreater{}\textgreater{} DB: Enviar registros pendientes}
+\NormalTok{    DB {-}{-}\textgreater{}\textgreater{} Sync: Confirmación}
+\NormalTok{    Sync {-}{-}\textgreater{}\textgreater{} UI: Actualización exitosa}
+
+\NormalTok{    \%\% Escenario: Consulta de historial}
+\NormalTok{    U {-}\textgreater{}\textgreater{} UI: Solicita historial}
+\NormalTok{    UI {-}\textgreater{}\textgreater{} DB: Consultar historial}
+\NormalTok{    DB {-}{-}\textgreater{}\textgreater{} UI: Datos de asistencias}
+\NormalTok{    UI {-}{-}\textgreater{}\textgreater{} U: Mostrar historial}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{7. Vista de Despliegue}\label{vista-de-despliegue}
+
+La vista de despliegue describe la infraestructura técnica donde se
+ejecuta el sistema, así como la asignación de los componentes
+principales a dicha infraestructura.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7.1 Nodos principales}\label{nodos-principales}
+
+\begin{itemize}
+\item
+  \textbf{Dispositivo móvil (Android/iOS):}\\
+  Ejecuta la aplicación móvil que incluye la interfaz de usuario,
+  validaciones básicas, almacenamiento temporal de asistencias y el
+  cliente de sincronización.
+\item
+  \textbf{Servidor Oracle APEX (Cloud / On-Premise):}\\
+  Plataforma de base de datos y backend que gestiona usuarios,
+  asistencias, autenticación y reportes.
+\item
+  \textbf{Servidor de Autenticación (opcional):}\\
+  Puede estar integrado en Oracle APEX o desplegado como un servicio
+  separado para validar credenciales y emitir tokens.
+\item
+  \textbf{Servicios de Sincronización / API REST:}\\
+  Interfaz expuesta en Oracle APEX (o como microservicio externo) para
+  recibir los datos de asistencia y proveer consultas de historial.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7.2 Relaciones}\label{relaciones}
+
+\begin{itemize}
+\tightlist
+\item
+  La \textbf{Aplicación móvil} se conecta mediante internet (HTTPS) al
+  \textbf{servidor Oracle APEX}.\\
+\item
+  El \textbf{Servidor APEX} puede apoyarse en:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Módulo de Autenticación} (si está separado).
+  \item
+    \textbf{Servicios de sincronización} para recibir registros desde
+    los móviles.\\
+  \end{itemize}
+\item
+  El \textbf{Dispositivo móvil} almacena datos localmente cuando no hay
+  conexión, y sincroniza con Oracle APEX cuando la conexión se
+  restablece.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7.3 Consideraciones
+técnicas}\label{consideraciones-tuxe9cnicas}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Protocolos de comunicación:} HTTPS con JSON.\\
+\item
+  \textbf{Seguridad:} Uso de tokens de autenticación (JWT u OAUTH2).\\
+\item
+  \textbf{Disponibilidad:} El servidor Oracle APEX debe estar altamente
+  disponible para garantizar la sincronización de múltiples
+  dispositivos.\\
+\item
+  \textbf{Escalabilidad:} Posibilidad de balanceo de carga sobre el
+  servidor APEX o servicios asociados si la demanda crece.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{flowchart TB}
+\NormalTok{    subgraph Mobile["📱 Dispositivo móvil (Android/iOS)"]}
+\NormalTok{        UI["Aplicación móvil (UI/UX + Registro + Sync)"]}
+\NormalTok{    end}
+
+\NormalTok{    subgraph Cloud["☁️ Oracle APEX Server"]}
+\NormalTok{        DB["Gestión de asistencia y usuarios"]}
+\NormalTok{        API["Servicios REST / Sincronización"]}
+\NormalTok{        AUTH["Módulo de Autenticación"]}
+\NormalTok{    end}
+
+\NormalTok{    \%\% Relaciones}
+\NormalTok{    UI {-}{-}\textgreater{}|HTTPS/JSON| API}
+\NormalTok{    UI {-}{-}\textgreater{}|Login| AUTH}
+\NormalTok{    API {-}{-}\textgreater{} DB}
+\NormalTok{    AUTH {-}{-}\textgreater{} DB}
+\end{Highlighting}
+\end{Shaded}
+
+\section{8. Conceptos Transversales
+(Cross-cutting)}\label{conceptos-transversales-cross-cutting}
+
+\subsection{8.1 Seguridad}\label{seguridad-1}
+
+\subsubsection{Objetivo}\label{objetivo}
+
+Asegurar la integridad, confidencialidad y disponibilidad de la
+información manejada por el sistema.
+
+\subsubsection{Estrategias}\label{estrategias}
+
+-\textbf{Autenticación:} basada en tokens (JWT) emitidos por Oracle
+APEX. -\textbf{Autorización:} control de acceso por rol (administrador,
+empleado, visitante). -\textbf{Transporte seguro:} todas las
+comunicaciones se realizan mediante \textbf{HTTPS (TLS 1.2 o superior)}.
+-\textbf{Cifrado en reposo:} Oracle APEX usa mecanismos nativos de
+cifrado de datos sensibles. -\textbf{Gestión de sesiones:} los tokens
+expiran automáticamente para prevenir uso indebido.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8.2 Gestión de datos}\label{gestiuxf3n-de-datos-1}
+
+\subsubsection{Principios}\label{principios}
+
+-\textbf{Fuente única de verdad:} Oracle APEX actúa como el repositorio
+maestro de la información. -\textbf{Almacenamiento temporal:} la app
+móvil guarda registros pendientes de sincronizar en almacenamiento
+local. -\textbf{Sincronización confiable:} el componente de
+sincronización garantiza consistencia entre registros locales y remotos.
+-\textbf{Control de versiones de datos:} cada registro posee marca de
+tiempo y estado (pendiente, sincronizado, error).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8.3 Manejo de errores y
+logging}\label{manejo-de-errores-y-logging}
+
+\subsubsection{En la aplicación
+móvil}\label{en-la-aplicaciuxf3n-muxf3vil}
+
+-Registro de eventos críticos (errores, sincronizaciones fallidas).
+-Mensajes claros para el usuario final sin lenguaje técnico. -Envío
+opcional de logs al backend en la próxima conexión.
+
+\subsubsection{En el servidor (Oracle
+APEX)}\label{en-el-servidor-oracle-apex}
+
+-Auditoría automática de operaciones. -Registro de intentos de
+autenticación fallidos. -Seguimiento de solicitudes REST y respuestas.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8.4 Usabilidad}\label{usabilidad}
+
+\subsubsection{Principios de diseño}\label{principios-de-diseuxf1o}
+
+-\textbf{Diseño adaptable:} interfaz optimizada para diferentes tamaños
+de pantalla. -\textbf{Feedback inmediato:} confirmación visual al
+registrar o sincronizar asistencia. -\textbf{Accesibilidad:} contraste
+adecuado y mensajes simples. -\textbf{Prevención de errores:} validación
+previa de entradas antes de enviarlas.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8.5 Escalabilidad y
+rendimiento}\label{escalabilidad-y-rendimiento}
+
+\subsubsection{Estrategias}\label{estrategias-1}
+
+-Oracle APEX puede desplegarse en entornos escalables en la nube.
+-Balanceo de carga horizontal si aumenta la demanda. -Caching de datos
+frecuentemente consultados (por ejemplo, historial reciente).
+-Operaciones asíncronas en la app móvil para evitar bloqueos del
+usuario.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8.6 Mantenibilidad}\label{mantenibilidad}
+
+\subsubsection{Prácticas aplicadas}\label{pruxe1cticas-aplicadas}
+
+-\textbf{Arquitectura modular:} facilita agregar o reemplazar
+componentes. -\textbf{Versionamiento:} control de versiones mediante
+GitHub. -\textbf{CI/CD:} flujos de integración y despliegue continuo
+para la app y el backend. -\textbf{Documentación:} uso del modelo arc42
+para estandarizar el conocimiento técnico.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8.7 Portabilidad e
+interoperabilidad}\label{portabilidad-e-interoperabilidad}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Comunicación estándar:} API REST sobre HTTPS con formato JSON.
+\item
+  \textbf{Compatibilidad multiplataforma:} app desarrollada para Android
+  e iOS.
+\item
+  \textbf{Independencia de proveedor:} uso de Oracle APEX pero con
+  posibilidad de migrar a otro backend compatible con REST.
+\end{itemize}
+
+\section{9. Decisiones de Diseño}\label{decisiones-de-diseuxf1o}
+
+\subsection{ADR-001: Elección de Oracle APEX como
+backend}\label{adr-001-elecciuxf3n-de-oracle-apex-como-backend}
+
+\textbf{Fecha:} 2025-09-01\\
+\textbf{Estado:} Aprobada ✅
+
+\subsubsection{Contexto}\label{contexto}
+
+El sistema requiere un backend que permita gestionar usuarios,
+asistencias y autenticación, con facilidad de despliegue y
+mantenimiento.
+
+\subsubsection{Decisión}\label{decisiuxf3n}
+
+Usar \textbf{Oracle APEX} como plataforma backend y base de datos
+principal.
+
+\subsubsection{Justificación}\label{justificaciuxf3n}
+
+\begin{itemize}
+\tightlist
+\item
+  Permite desarrollo rápido con bajo costo de mantenimiento.\\
+\item
+  Integración nativa con base de datos Oracle.\\
+\item
+  Incluye herramientas integradas de autenticación, API REST y
+  reportes.\\
+\item
+  Hosting disponible en la nube de Oracle o infraestructura
+  institucional.
+\end{itemize}
+
+\subsubsection{Alternativas
+consideradas}\label{alternativas-consideradas}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Node.js + PostgreSQL:} mayor flexibilidad, pero requería mayor
+  experiencia técnica y configuración.\\
+\item
+  \textbf{Firebase:} fácil de usar, pero con limitaciones de
+  portabilidad y dependencia del proveedor.
+\end{itemize}
+
+\subsubsection{Consecuencias}\label{consecuencias}
+
+\begin{itemize}
+\tightlist
+\item
+  Reducción de complejidad en la capa backend.\\
+\item
+  Dependencia directa del ecosistema Oracle.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{ADR-002: Arquitectura modular en bloques
+funcionales}\label{adr-002-arquitectura-modular-en-bloques-funcionales}
+
+\textbf{Fecha:} 2025-09-03\\
+\textbf{Estado:} Aprobada ✅
+
+\subsubsection{Contexto}\label{contexto-1}
+
+Se busca mantener el código organizado, fácil de mantener y con
+responsabilidad clara por módulo.
+
+\subsubsection{Decisión}\label{decisiuxf3n-1}
+
+Adoptar una \textbf{arquitectura modular} basada en bloques:\\
+UI/UX, Autenticación, Registro de Asistencia, Sincronización,
+Almacenamiento, y Utilitarios.
+
+\subsubsection{Justificación}\label{justificaciuxf3n-1}
+
+\begin{itemize}
+\tightlist
+\item
+  Favorece mantenibilidad y escalabilidad.\\
+\item
+  Permite equipos de trabajo paralelos por módulo.\\
+\item
+  Facilita pruebas unitarias y despliegues independientes.
+\end{itemize}
+
+\subsubsection{Alternativas
+consideradas}\label{alternativas-consideradas-1}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Arquitectura monolítica:} más simple al inicio, pero difícil
+  de escalar.\\
+\item
+  \textbf{Microservicios completos:} excesiva complejidad para el tamaño
+  actual del proyecto.
+\end{itemize}
+
+\subsubsection{Consecuencias}\label{consecuencias-1}
+
+\begin{itemize}
+\tightlist
+\item
+  Código más claro y desacoplado.\\
+\item
+  Aumento leve del esfuerzo de integración.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{ADR-003: Manejo offline y sincronización
+diferida}\label{adr-003-manejo-offline-y-sincronizaciuxf3n-diferida}
+
+\textbf{Fecha:} 2025-09-05\\
+\textbf{Estado:} Aprobada ✅
+
+\subsubsection{Contexto}\label{contexto-2}
+
+Los usuarios pueden registrar asistencia en lugares con conectividad
+limitada o nula.
+
+\subsubsection{Decisión}\label{decisiuxf3n-2}
+
+Permitir el \textbf{registro offline} con almacenamiento local y
+sincronización automática al recuperar la conexión.
+
+\subsubsection{Justificación}\label{justificaciuxf3n-2}
+
+\begin{itemize}
+\tightlist
+\item
+  Garantiza operatividad en campo.\\
+\item
+  Mejora la experiencia del usuario.\\
+\item
+  Evita pérdida de información.
+\end{itemize}
+
+\subsubsection{Alternativas
+consideradas}\label{alternativas-consideradas-2}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Requiere conexión permanente:} más simple, pero inviable en
+  escenarios reales.
+\end{itemize}
+
+\subsubsection{Consecuencias}\label{consecuencias-2}
+
+\begin{itemize}
+\tightlist
+\item
+  Necesidad de un componente de sincronización robusto.\\
+\item
+  Complejidad adicional en el manejo de estados (pendiente,
+  sincronizado, error).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{ADR-004: Comunicación vía API REST (HTTPS +
+JSON)}\label{adr-004-comunicaciuxf3n-vuxeda-api-rest-https-json}
+
+\textbf{Fecha:} 2025-09-10\\
+\textbf{Estado:} Aprobada ✅
+
+\subsubsection{Contexto}\label{contexto-3}
+
+Se necesita un canal de comunicación entre la aplicación móvil y Oracle
+APEX.
+
+\subsubsection{Decisión}\label{decisiuxf3n-3}
+
+Usar \textbf{API REST} sobre \textbf{HTTPS}, con intercambio de datos en
+formato \textbf{JSON}.
+
+\subsubsection{Justificación}\label{justificaciuxf3n-3}
+
+\begin{itemize}
+\tightlist
+\item
+  Estándar ampliamente adoptado y compatible con Flutter, Android y
+  APEX.\\
+\item
+  Facilidad de depuración y pruebas con herramientas comunes (Postman,
+  cURL).\\
+\item
+  Seguridad garantizada por TLS.
+\end{itemize}
+
+\subsubsection{Alternativas
+consideradas}\label{alternativas-consideradas-3}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{SOAP:} más robusto pero innecesariamente complejo.\\
+\item
+  \textbf{gRPC:} eficiente, pero requiere librerías adicionales y
+  configuración avanzada.
+\end{itemize}
+
+\subsubsection{Consecuencias}\label{consecuencias-3}
+
+\begin{itemize}
+\tightlist
+\item
+  Mayor interoperabilidad.\\
+\item
+  Sencillez en la integración móvil--backend.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{ADR-005: Autenticación basada en
+tokens}\label{adr-005-autenticaciuxf3n-basada-en-tokens}
+
+\textbf{Fecha:} 2025-09-12\\
+\textbf{Estado:} Aprobada ✅
+
+\subsubsection{Contexto}\label{contexto-4}
+
+Es necesario un método seguro y escalable para autenticar usuarios desde
+la aplicación móvil.
+
+\subsubsection{Decisión}\label{decisiuxf3n-4}
+
+Implementar autenticación basada en \textbf{tokens (JWT)} gestionados
+por Oracle APEX.
+
+\subsubsection{Justificación}\label{justificaciuxf3n-4}
+
+\begin{itemize}
+\item
+  Evita manejo de sesiones persistentes.\\
+\item
+  Compatible con servicios REST.\\
+\item
+  Escalable a múltiples clientes.
+\item ~
+  \subsubsection{Consecuencias}\label{consecuencias-4}
+\item
+  Se requiere un proceso claro de emisión, expiración y renovación de
+  tokens.\\
+\item
+  Simplifica las llamadas autenticadas al backend.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{ADR-005: Autenticación basada en Microsoft
+365}\label{adr-005-autenticaciuxf3n-basada-en-microsoft-365}
+
+\textbf{Fecha:} 2025-10-01\\
+\textbf{Estado:} Aprobada ✅
+
+\subsubsection{Contexto}\label{contexto-5}
+
+Es necesario un método seguro y escalable para autenticar usuarios desde
+la aplicación móvil.
+
+\subsubsection{Decisión}\label{decisiuxf3n-5}
+
+Implementar autenticación basada en \textbf{Microsoft 365} gestionados
+por un dominio otorgado por la universidad.
+
+\subsubsection{Justificación}\label{justificaciuxf3n-5}
+
+\begin{itemize}
+\tightlist
+\item
+  Evita manejo de sesiones persistentes.\\
+\item
+  Escalable a múltiples clientes.
+\end{itemize}
+
+\subsubsection{Alternativas
+consideradas}\label{alternativas-consideradas-4}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Sesiones tradicionales:} difíciles de manejar en dispositivos
+  móviles.
+\end{itemize}
+
+\subsubsection{Consecuencias}\label{consecuencias-5}
+
+\begin{itemize}
+\tightlist
+\item
+  Se requiere un proceso claro de emisión, expiración y renovación de
+  token.\\
+\item
+  Simplifica las llamadas autenticadas al backend.
+\end{itemize}
+
+\section{10. Requerimientos de Calidad}\label{requerimientos-de-calidad}
+
+\subsection{10.1 Quality Goals}\label{quality-goals}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1776}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.7196}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1028}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Meta de Calidad
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Descripción
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Prioridad
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Seguridad & Garantizar que los datos de asistencia estén protegidos
+mediante cifrado y autenticación segura. & Alta \\
+Rendimiento & El sistema debe responder rápidamente a los registros y
+consultas (\textless2s promedio). & Alta \\
+Usabilidad & La aplicación móvil debe ser intuitiva y sencilla para
+estudiantes y docentes. & Alta \\
+Mantenibilidad & El sistema debe ser fácil de extender (ej. agregar
+biometría o nuevos reportes). & Media \\
+Disponibilidad & El sistema debe estar disponible al menos el 99\% del
+tiempo lectivo. & Alta \\
+Portabilidad & El sistema debe funcionar en dispositivos Android, iOS y
+navegadores modernos. & Media \\
+\end{longtable}
+}
+
+\subsection{10.2 (Quality Scenarios)}\label{quality-scenarios}
+
+\subsubsection{10.2.1 Disponibilidad --- Uptime del
+Servicio}\label{disponibilidad-uptime-del-servicio}
+
+\textbf{Estímulo:} Durante el horario lectivo, múltiples usuarios
+acceden simultáneamente al sistema.\\
+\textbf{Contexto:} El servicio está desplegado en la nube con
+balanceador de carga y base de datos replicada.\\
+\textbf{Respuesta:} La plataforma mantiene su operación sin
+interrupciones y gestiona fallas mediante failover automático.\\
+\textbf{Medida:} 99.5\% de disponibilidad mensual comprobable por
+monitoreo.
+
+\subsubsection{10.2.2 Rendimiento --- Usuarios
+Concurrentes}\label{rendimiento-usuarios-concurrentes}
+
+\textbf{Estímulo:} En el inicio de clases, 5.000 usuarios intentan
+registrar asistencia y consultar horarios.\\
+\textbf{Contexto:} El sistema opera en autoscaling horizontal en backend
+y base de datos optimizada.\\
+\textbf{Respuesta:} El sistema procesa las solicitudes sin degradación
+visible.\\
+\textbf{Medida:} Tiempo de respuesta \textless{} 2s con 5.000 usuarios
+concurrentes.
+
+\subsubsection{10.2.3 Seguridad --- Cifrado de
+Comunicaciones}\label{seguridad-cifrado-de-comunicaciones}
+
+\textbf{Estímulo:} Un usuario envía información sensible desde la app
+móvil.\\
+\textbf{Contexto:} Comunicación cliente-servidor.\\
+\textbf{Respuesta:} Todo el tráfico se cifra mediante HTTPS/TLS y se
+verifica la integridad.\\
+\textbf{Medida:} TLS 1.3 habilitado y pruebas OWASP sin fallas críticas.
+
+\subsubsection{10.2.4 Seguridad ---
+Autenticación}\label{seguridad-autenticaciuxf3n}
+
+\textbf{Estímulo:} Un usuario intenta acceder a recursos protegidos.\\
+\textbf{Contexto:} API Gateway con autenticación basada en JWT u
+OAuth2.\\
+\textbf{Respuesta:} El backend valida el token, verifica roles y
+perfiles.\\
+\textbf{Medida:} 100\% de solicitudes protegidas requieren token válido.
+
+\subsubsection{10.2.5 Legal / Compliance --- Protección de
+Datos}\label{legal-compliance-protecciuxf3n-de-datos}
+
+\textbf{Estímulo:} El sistema almacena datos personales.\\
+\textbf{Contexto:} Operación bajo regulaciones GDPR/Habeas Data.\\
+\textbf{Respuesta:} Se aplican políticas de consentimiento, acceso y
+derecho al olvido.\\
+\textbf{Medida:} Auditoría anual sin hallazgos mayores.
+
+\subsubsection{10.2.6 Rendimiento --- Tiempo de
+Respuesta}\label{rendimiento-tiempo-de-respuesta}
+
+\textbf{Estímulo:} Un usuario registra asistencia o consulta su
+historial.\\
+\textbf{Contexto:} Operación normal del sistema.\\
+\textbf{Respuesta:} El backend responde rápidamente.\\
+\textbf{Medida:} Tiempo de respuesta \textless{} 2 segundos.
+
+\subsubsection{10.2.7 Rendimiento --- Procesos
+Batch}\label{rendimiento-procesos-batch}
+
+\textbf{Estímulo:} Un docente genera un reporte masivo.\\
+\textbf{Contexto:} Alta concurrencia en la base de datos.\\
+\textbf{Respuesta:} El sistema procesa sin bloquear otras operaciones.\\
+\textbf{Medida:} Generación en \textless{} 30 segundos.
+
+\subsubsection{10.2.8 Portabilidad ---
+Multiplataforma}\label{portabilidad-multiplataforma}
+
+\textbf{Estímulo:} El usuario instala la app en Android o iOS.\\
+\textbf{Contexto:} App desarrollada con tecnología multiplataforma.\\
+\textbf{Respuesta:} Funcionalidad equivalente en ambas plataformas.\\
+\textbf{Medida:} 100\% de funcionalidades críticas disponibles.
+
+\subsubsection{10.2.9 Usabilidad ---
+Aprendizaje}\label{usabilidad-aprendizaje}
+
+\textbf{Estímulo:} Un nuevo usuario accede por primera vez.\\
+\textbf{Contexto:} UI intuitiva.\\
+\textbf{Respuesta:} El usuario aprende rápidamente a navegar.\\
+\textbf{Medida:} Tiempo de aprendizaje \textless{} 10 minutos.
+
+\subsubsection{10.2.10 Usabilidad ---
+Multilenguaje}\label{usabilidad-multilenguaje}
+
+\textbf{Estímulo:} El usuario cambia de idioma.\\
+\textbf{Contexto:} Interfaz con soporte ES/EN.\\
+\textbf{Respuesta:} La UI se actualiza dinámicamente.\\
+\textbf{Medida:} Cambio aplicado en \textless{} 1 segundo.
+
+\subsubsection{10.2.11 Accesibilidad --- WCAG
+2.1}\label{accesibilidad-wcag-2.1}
+
+\textbf{Estímulo:} Un usuario con limitaciones visuales usa la app.\\
+\textbf{Contexto:} UI accesible.\\
+\textbf{Respuesta:} Compatibilidad con lectores de pantalla y alto
+contraste.\\
+\textbf{Medida:} Cumplimiento AA de WCAG 2.1.
+
+\subsubsection{10.2.12 Mantenibilidad --- Arquitectura
+Modular}\label{mantenibilidad-arquitectura-modular}
+
+\textbf{Estímulo:} Se requiere añadir un nuevo módulo (ej. biometría).\\
+\textbf{Contexto:} Arquitectura basada en módulos.\\
+\textbf{Respuesta:} Integración sin afectar módulos existentes.\\
+\textbf{Medida:} Impacto \textless{} 20\% en componentes previos.
+
+\subsubsection{10.2.13 Mantenibilidad ---
+Documentación}\label{mantenibilidad-documentaciuxf3n}
+
+\textbf{Estímulo:} Se actualiza un componente backend.\\
+\textbf{Contexto:} Repositorio con documentación centralizada.\\
+\textbf{Respuesta:} El equipo actualiza los documentos.\\
+\textbf{Medida:} Documentación actualizada \textless{} 24h después del
+cambio.
+
+\subsubsection{10.2.14 Operatividad --- Manejo de
+Incidencias}\label{operatividad-manejo-de-incidencias}
+
+\textbf{Estímulo:} Se produce un error crítico en producción.\\
+\textbf{Contexto:} Sistema monitoreado con alertas.\\
+\textbf{Respuesta:} El equipo atiende y resuelve la falla.\\
+\textbf{Medida:} Resolución \textless{} 48 horas.
+
+\subsubsection{10.2.15 Correctitud --- Procesamiento de
+Registros}\label{correctitud-procesamiento-de-registros}
+
+\textbf{Estímulo:} Se reciben miles de registros de asistencia
+simultáneos.\\
+\textbf{Contexto:} Sistema con colas de procesamiento.\\
+\textbf{Respuesta:} Se procesan sin pérdida.\\
+\textbf{Medida:} 99\% de registros procesados correctamente.
+
+\subsubsection{10.2.16 Fiabilidad --- Backups
+Automáticos}\label{fiabilidad-backups-automuxe1ticos}
+
+\textbf{Estímulo:} Se ejecuta un respaldo diario.\\
+\textbf{Contexto:} Base de datos con snapshots programados.\\
+\textbf{Respuesta:} Backup sin afectar la operación.\\
+\textbf{Medida:} Respaldo cada 24h sin downtime.
+
+\subsection{10.3 Quality Tree}\label{quality-tree}
+
+\begin{verbatim}
+Utility
+ ├── Seguridad
+ │    ├── Comunicación segura
+ │    │     ├── Escenario 10.2.3: Todo tráfico debe usar HTTPS + TLS 1.3.
+ │    │     └── Escenario 10.2.5: Cumplimiento GDPR / Habeas Data.
+ │    ├── Autenticación y Autorización
+ │    │     └── Escenario 10.2.4: Validación con JWT/OAuth2 en cada solicitud.
+ │    └── Integridad de datos
+ │          └── Escenario 10.2.15: 99% de registros procesados sin pérdida.
+ │
+ ├── Rendimiento
+ │    ├── Tiempo de respuesta
+ │    │     └── Escenario 10.2.6: Registros y consultas < 2 segundos.
+ │    ├── Procesamiento masivo
+ │    │     └── Escenario 10.2.7: Reportes masivos < 30 segundos.
+ │    └── Escalabilidad
+ │          └── Escenario 10.2.2: Soporte a 5000 usuarios concurrentes.
+ │
+ ├── Disponibilidad
+ │    ├── Disponibilidad del servicio
+ │    │     └── Escenario 10.2.1: Disponibilidad del 99.5% mensual.
+ │    └── Tolerancia a fallas
+ │          └── Escenario 10.2.16: Backups automáticos cada 24h sin afectar operación.
+ │
+ ├── Usabilidad
+ │    ├── Facilidad de aprendizaje
+ │    │     └── Escenario 10.2.9: Usuario aprende en < 10 minutos.
+ │    ├── Accesibilidad
+ │    │     └── Escenario 10.2.11: Cumplimiento WCAG 2.1.
+ │    └── Internacionalización
+ │          └── Escenario 10.2.10: Soporte mínimo ES/EN.
+ │
+ ├── Portabilidad
+ │    ├── Multiplataforma
+ │    │     └── Escenario 10.2.8: Aplicación disponible en Android/iOS desde el MVP.
+ │    └── Compatibilidad web
+ │          └── (implícito) Navegadores modernos como requisito funcional.
+ │
+ └── Mantenibilidad / Evolutividad
+      ├── Arquitectura modular
+      │     └── Escenario 10.2.12: Uso de Clean Architecture / Microservicios.
+      ├── Documentación viva
+      │     └── Escenario 10.2.13: Documentación técnica actualizada.
+      └── Gestión de incidencias
+            └── Escenario 10.2.14: Incidencias críticas resueltas < 48h.
+\end{verbatim}
+
+\section{11. Riesgos y deuda técnica}\label{riesgos-y-deuda-tuxe9cnica}
+
+\subsection{11.1 Riesgos principales}\label{riesgos-principales}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0635}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0952}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2222}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1587}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2540}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2063}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+ID
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tipo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Descripción
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Impacto
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Probabilidad
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mitigación
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+R1 & Técnico & Dependencia del ecosistema Oracle APEX & Alto & Medio &
+Diseñar el backend con interfaces REST desacopladas, permitiendo migrar
+en el futuro a otra base de datos. \\
+R2 & Conectividad & Usuarios operan sin conexión constante & Alto & Alto
+& Implementar almacenamiento local y sincronización automática. \\
+R3 & Rendimiento & Sobrecarga en Oracle APEX con múltiples usuarios
+concurrentes & Alto & Medio & Monitoreo y escalado horizontal del
+servidor APEX. \\
+R4 & Seguridad & Exposición de credenciales o tokens JWT & Alto & Bajo &
+Cifrado HTTPS, expiración de tokens y validación de origen. \\
+R5 & Mantenimiento & Falta de experiencia del equipo con APEX & Medio &
+Medio & Capacitación técnica y documentación interna continua. \\
+R6 & UX/Usabilidad & Complejidad en la interfaz móvil para usuarios
+nuevos & Medio & Alto & Pruebas de usabilidad y diseño centrado en el
+usuario. \\
+R7 & Integración & Fallos en la sincronización de datos entre móvil y
+backend & Alto & Medio & Manejo de colas y reintentos automáticos. \\
+R8 & Operativo & Pérdida temporal de disponibilidad del servidor APEX &
+Alto & Bajo & Configurar backups automáticos y redundancia en la
+nube. \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{11.2 Trade-offs (compromisos
+arquitectónicos)}\label{trade-offs-compromisos-arquitectuxf3nicos}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2245}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2449}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5306}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Decisión
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Beneficio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Costo o riesgo asociado
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Uso de \textbf{Oracle APEX} & Simplifica desarrollo y despliegue &
+Dependencia del proveedor y menor control sobre la infraestructura \\
+\textbf{Arquitectura modular} & Mantenibilidad y escalabilidad & Mayor
+complejidad inicial y necesidad de coordinación entre módulos \\
+\textbf{Registro offline con sincronización diferida} & Mejora la
+experiencia del usuario en campo & Aumenta la lógica de control y los
+posibles conflictos de sincronización \\
+\textbf{Comunicación REST/JSON} & Simplicidad e interoperabilidad &
+Menor eficiencia comparado con binarios (p.~ej., gRPC) \\
+\textbf{Autenticación JWT} & Escalable y moderna & Requiere gestión de
+expiración y renovación de tokens \\
+\textbf{UI híbrida (Flutter)} & Multiplataforma y rápida de desarrollar
+& Posibles limitaciones de rendimiento frente a apps nativas \\
+\textbf{Uso de HTTPS obligatorio} & Seguridad y cumplimiento normativo &
+Sobrecarga mínima en la latencia de red \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{11.3 Evaluación de impacto
+residual}\label{evaluaciuxf3n-de-impacto-residual}
+
+Tras aplicar las estrategias de mitigación, los riesgos más relevantes
+que permanecen son:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{R2 (Conectividad intermitente):} inherente al entorno
+  operativo de los usuarios.\\
+\item
+  \textbf{R3 (Escalabilidad de APEX):} dependerá de la infraestructura
+  disponible.\\
+\item
+  \textbf{R7 (Sincronización):} requiere pruebas exhaustivas antes del
+  despliegue final.
+\end{itemize}
+
+El equipo debe priorizar el monitoreo de estos tres riesgos durante la
+fase de pruebas y operación inicial.
+
+\section{12. Glosario}\label{glosario}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3750}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Término / Acrónimo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Definición
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Asistencia} & Registro que indica la presencia o ausencia de un
+empleado en su jornada laboral o actividad asignada. Incluye hora de
+entrada, salida y estado. \\
+\textbf{Empleado} & Usuario final de la aplicación móvil encargado de
+registrar su asistencia. \\
+\textbf{Supervisor / Administrador} & Usuario con permisos especiales
+para revisar reportes, validar asistencias y gestionar incidencias. \\
+\textbf{Registro de Asistencia} & Entrada generada cuando un empleado
+marca su llegada o salida desde la app móvil. \\
+\textbf{Aplicación Móvil} & Interfaz utilizada por los empleados para
+registrar asistencia y consultar su historial. Desarrollada con
+Flutter. \\
+\textbf{Portal Administrativo (Oracle APEX)} & Plataforma web donde se
+gestionan los usuarios, horarios, servicios y reportes. \\
+\textbf{Sincronización} & Proceso automático que actualiza los registros
+locales del dispositivo con la base de datos central en Oracle APEX
+cuando hay conexión. \\
+\textbf{Modo Offline} & Funcionalidad que permite continuar registrando
+asistencias sin conexión a internet, almacenando temporalmente los
+datos. \\
+\textbf{Sesión} & Periodo en el que un usuario se encuentra autenticado
+dentro del sistema. Permite realizar acciones seguras sin necesidad de
+volver a iniciar sesión. \\
+\textbf{Validación de Identidad} & Proceso que garantiza que el usuario
+que registra asistencia corresponde al empleado autenticado. \\
+\textbf{Control de Horario} & Definición de franjas horarias válidas
+para los registros de asistencia según políticas internas. \\
+\textbf{Evento de Asistencia} & Acción específica dentro del sistema
+(entrada, salida, permiso o ausencia). \\
+\textbf{Incidencia} & Irregularidad detectada, como registros fuera de
+horario o fallos en sincronización. \\
+\textbf{Servicio} & Unidad funcional o módulo del sistema que agrupa
+procesos o tareas específicas, como gestión de usuarios, reportes o
+control de asistencia. \\
+\textbf{Base de Datos Central (Oracle APEX)} & Repositorio donde se
+almacena toda la información del sistema (usuarios, servicios,
+asistencias e incidencias). \\
+\textbf{API REST} & Interfaz de comunicación entre la aplicación móvil y
+Oracle APEX, que permite el intercambio de datos en formato JSON. \\
+\textbf{Token de Sesión} & Identificador seguro que mantiene activa la
+autenticación del usuario durante su sesión. \\
+\textbf{Reporte de Asistencia} & Vista o documento que consolida la
+información de los registros de asistencia por empleado o por fecha. \\
+\textbf{Notificación Push} & Mensaje enviado al dispositivo móvil para
+recordar registros pendientes o comunicar novedades. \\
+\textbf{Usuario Activo} & Empleado con credenciales válidas y estado
+habilitado en el sistema. \\
+\textbf{Integridad de Datos} & Garantía de que la información almacenada
+y sincronizada no ha sido alterada ni duplicada. \\
+\textbf{Auditoría de Asistencia} & Proceso de revisión de los registros
+históricos para validar su consistencia y detectar errores o fraudes. \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{13. Evaluación de la Arquitectura: Metodo
+ATAM}\label{evaluaciuxf3n-de-la-arquitectura-metodo-atam}
+
+\subsection{13.1 Propósito del
+Análisis}\label{propuxf3sito-del-anuxe1lisis}
+
+El propósito de este análisis ATAM (Architecture Tradeoff Analysis
+Method) es evaluar si la arquitectura del sistema de registro de
+asistencia soporta adecuadamente los atributos de calidad definidos,
+priorizando seguridad, disponibilidad, rendimiento, usabilidad,
+mantenibilidad y fiabilidad.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{13.2 Stakeholders
+Principales}\label{stakeholders-principales}
+
+\begin{itemize}
+\tightlist
+\item
+  Estudiantes\\
+\item
+  Docentes\\
+\item
+  Administradores académicos\\
+\item
+  Equipo de desarrollo\\
+\item
+  Dependencia del Ecosistema Universitario de la Universidad Tecnológica
+  de Bolivar (ECO UTB)
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{13.3 Atributos de Calidad
+Evaluados}\label{atributos-de-calidad-evaluados}
+
+\begin{itemize}
+\tightlist
+\item
+  Seguridad\\
+\item
+  Rendimiento\\
+\item
+  Disponibilidad\\
+\item
+  Usabilidad\\
+\item
+  Mantenibilidad\\
+\item
+  Fiabilidad\\
+\item
+  Portabilidad
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{13.4 Escenarios de Atributos de
+Calidad}\label{escenarios-de-atributos-de-calidad}
+
+\subsubsection{Tipos de Escenarios}\label{tipos-de-escenarios}
+
+\begin{itemize}
+\tightlist
+\item
+  Escenarios de uso normal\\
+\item
+  Escenarios de carga / estrés\\
+\item
+  Escenarios de fallo\\
+\item
+  Escenarios de seguridad\\
+\item
+  Escenarios de mantenimiento
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{13.5 Priorización de
+Escenarios}\label{priorizaciuxf3n-de-escenarios}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2778}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3056}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4167}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Escenario
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Prioridad
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Justificación
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+5.000 usuarios concurrentes & Alta & Picos al inicio de clases \\
+Cifrado TLS + autenticación Microsoft Entra ID & Alta & Información
+personal sensible \\
+Tiempo de respuesta \textless{} 2s & Alta & UX y continuidad
+académica \\
+Disponibilidad 99.5\% & Alta & Servicio crítico institucional \\
+Correctitud del 99\% en registros & Alta & Impacta control académico \\
+Portabilidad Android/iOS & Media & Impacto en adopción estudiantil \\
+Accesibilidad WCAG 2.1 & Media & Requisitos institucionales \\
+Backups automáticos & Media & Fiabilidad operativa \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{13.6 Análisis de la Arquitectura
+(ATAM)}\label{anuxe1lisis-de-la-arquitectura-atam}
+
+\subsubsection{13.6.1 Árbol de Utilidad ---
+Sensibilidades}\label{uxe1rbol-de-utilidad-sensibilidades}
+
+\paragraph{Seguridad}\label{seguridad-2}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Sensible:} API Gateway, autenticación\\
+\item
+  \textbf{Impacto:} Control de acceso e integridad del sistema
+\end{itemize}
+
+\paragraph{Rendimiento}\label{rendimiento}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Sensible:} Base de datos, índices, cache, colas\\
+\item
+  \textbf{Impacto:} Capacidad para manejar picos de carga
+\end{itemize}
+
+\paragraph{Disponibilidad}\label{disponibilidad}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Sensible:} Balanceador, replicas DB, health checks\\
+\item
+  \textbf{Impacto:} Continuidad del servicio
+\end{itemize}
+
+\paragraph{Mantenibilidad}\label{mantenibilidad-1}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Sensible:} Modularidad / Microservicios\\
+\item
+  \textbf{Impacto:} Costo del cambio
+\end{itemize}
+
+\paragraph{Fiabilidad}\label{fiabilidad}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Sensible:} Backups, restauración, mensajería\\
+\item
+  \textbf{Impacto:} Recuperación ante fallos
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{13.7 Identificación de Riesgos, No-riesgos, Sensibilidades y
+Tradeoffs}\label{identificaciuxf3n-de-riesgos-no-riesgos-sensibilidades-y-tradeoffs}
+
+\subsubsection{13.7.1 Riesgos
+Identificados}\label{riesgos-identificados}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Riesgo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Descripción
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Impacto
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+R1 & Base de datos monolítica no escala a 5.000 usuarios concurrentes &
+Alto \\
+R2 & Falta de API Gateway → autenticación inconsistente & Alto \\
+R3 & Reportes batch pueden bloquear operaciones en horas pico & Medio \\
+R4 & App multiplataforma puede reducir rendimiento nativo & Medio \\
+R5 & Ausencia de monitoreo efectivo & Alto \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{13.7.2 No-Riesgos}\label{no-riesgos}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+No-Riesgo & Justificación \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+NR1 & TLS 1.3 garantiza cifrado robusto \\
+NR2 & Microsoft Entra ID es un estándar moderno y seguro \\
+NR3 & Arquitectura modular facilita nueva funcionalidad \\
+NR4 & Uso de colas evita pérdida de registros \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{13.7.3 Sensibilidades}\label{sensibilidades}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Sensibilidad & Implicación \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+S1: Motor de base de datos & Afecta rendimiento y disponibilidad \\
+S2: Gateway de autenticación & Afecta seguridad y control de acceso \\
+S3: Escalado horizontal & Controla simultaneidad y carga \\
+S4: Modularidad & Impacta mantenibilidad \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{13.7.4 Tradeoffs}\label{tradeoffs}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4348}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5652}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tradeoff
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Descripción
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+T1: Rendimiento vs Seguridad & Validaciones agregan latencia \\
+T2: Portabilidad vs Rendimiento & Multiplataforma reduce optimización \\
+T3: Mantenibilidad vs Complejidad & Microservicios aumentan
+complejidad \\
+T4: Disponibilidad vs Costos & Redundancia y SLA altos aumentan
+costos \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{13.8 Resultados Finales ATAM}\label{resultados-finales-atam}
+
+\subsubsection{Retroalimentación de los
+Stakeholders}\label{retroalimentaciuxf3n-de-los-stakeholders}
+
+Después de la presentación de los resultados finales a los stakeholders,
+de manera general afirman sentirse satisfechos con los objetivos
+cumplidos del proyecto. Los stakeholders sugirieron cambios puntuales,
+los cuales se mencionarán a continuación:
+
+\begin{itemize}
+\tightlist
+\item
+  Debido al contexto actual de los stakeholders, ellos consideran que
+  dentro de las funcionalidades que posee el perfil
+  \textbf{Facilitador}, debe descartarse la posibilidad de poderse crear
+  sesiones.
+\item
+  Debido al contexto actual de los stakeholders, se debe considerar la
+  creación de un modulo para permitir que los participantes puedan
+  expresar su interés a la asistencia de una sesión. Siguiendo ese hilo,
+  se requiere de un modulo de notificación emergente con el objetivo de
+  establecer comunicación constante con los participantes a las
+  sesiones.
+\item
+  Debido al contexto actual de los stakeholders, se debe reconsiderar la
+  lógica del negocio detrás del modelo de la bases de datos principal
+  del proyecto.
+\item
+  Debido al contexto actual de los stakeholders, se debe hacer pruebas
+  de estrés y de seguridad en todos los casos de uso presentes dentro de
+  la aplicación.
+\item
+  Debido al contexto actual de los stakeholders, se debe implementar
+  mejoras en todos los modulos dentro de la aplicación con el objetivo
+  de cuidar la integridad de los datos y velocidad de acceso a las
+  mismas.
+\end{itemize}
+
+\subsubsection{13.8.1 Conclusiones}\label{conclusiones}
+
+\begin{itemize}
+\tightlist
+\item
+  La arquitectura cumple con los atributos de calidad críticos.\\
+\item
+  El mayor riesgo identificado es el \textbf{escalamiento de la base de
+  datos}.\\
+\item
+  Seguridad está bien encaminada con JWT/TLS pero requiere API
+  Gateway.\\
+\item
+  La modularidad apoya la mantenibilidad futura del sistema.\\
+\item
+  Se necesitan mecanismos de monitoreo y autoscaling para cumplir
+  escenarios de carga.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{13.8.2 Recomendaciones
+Finales}\label{recomendaciones-finales}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Implementar API Gateway (Oracle API Gateway).\\
+\item
+  Optimizar la base de datos o dividirla en particiones/módulos.\\
+\item
+  Agregar caching distribuido (Redis).\\
+\item
+  Incorporar colas de mensajería (RabbitMQ, Kafka).\\
+\item
+  Implementar monitoreo (Prometheus, Grafana).\\
+\item
+  Automatizar backups y pruebas de recuperación.\\
+\item
+  Realizar pruebas de estrés para validar concurrencia real.\\
+\item
+  Mantener registros de decisiones arquitectónicas (ADRs).
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Autores}\label{autores}
+
+-\textbf{Jorge Mario Benavides Angulo} -\textbf{William David Lozano
+Julio} -\textbf{Andres Felipe Rubiano Marrugo}
